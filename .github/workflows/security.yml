@@ -70,7 +70,7 @@ jobs:
             dockerfile: runtime-agent/Dockerfile
             local_image: aisp-agent:verification
             base_arg: GO_IMAGE
-            base_image: golang:1.26.7-alpine@sha256:28d89ee9cc0ff9fec75c82ca201e6bf7fdf9a679d4b7b24dfa04f2bb766bb468
+            base_image: golang:1.26.12-alpine@sha256:d8fb4fff81351d1107e8cf6e1e542e556dcb78bb55e70631c65813e4a4e685dd
             runtime_base: scratch
             user: "65532:65532"
             entrypoint: /agent
@@ -192,7 +192,7 @@ jobs:
             dockerfile: runtime-agent/Dockerfile
             image_name: ai-security-platform-agent
             base_arg: GO_IMAGE
-            base_image: golang:1.26.7-alpine@sha256:28d89ee9cc0ff9fec75c82ca201e6bf7fdf9a679d4b7b24dfa04f2bb766bb468
+            base_image: golang:1.26.12-alpine@sha256:d8fb4fff81351d1107e8cf6e1e542e556dcb78bb55e70631c65813e4a4e685dd
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
