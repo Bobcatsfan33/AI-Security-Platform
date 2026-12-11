@@ -13,7 +13,7 @@ permissions:
 jobs:
   enterprise-readiness:
     name: Enterprise evidence and decision integrity
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
@@ -42,7 +42,7 @@ jobs:
   # loaded by a running Prometheus is one that breaks in production.
   observability:
     name: Observability rules and dashboards
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install promtool
@@ -107,7 +107,7 @@ jobs:
 
   helm:
     name: Helm chart validation
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: azure/setup-helm@1a275c3b69536ee54be43f2070a358922e12c8d4 # v4
@@ -271,7 +271,9 @@ jobs:
         run: |
           helm lint deploy/helm/ai-security-agent --set mtls.enabled=true --set config.platformUrl=https://api.platform.svc.cluster.local:8000 --set image.digest="${CI_IMAGE_DIGEST}"
           helm template ci-default deploy/helm/ai-security-agent --set mtls.enabled=true --set config.platformUrl=https://api.platform.svc.cluster.local:8000 --set image.digest="${CI_IMAGE_DIGEST}" > /tmp/runtime-agent-default.yaml
-          grep -A3 'name: AGENT_DIAG_BIND' /tmp/runtime-agent-default.yaml | grep -q 'value: ":8401"'
+          # Not a pipe: under `set -o pipefail`, `grep -q` exits as soon as it matches, which can
+          # SIGPIPE the upstream grep and fail the pipeline even though the assertion passed.
+          grep -q 'value: ":8401"' <<<"$(grep -A3 'name: AGENT_DIAG_BIND' /tmp/runtime-agent-default.yaml)"
           grep -q 'name: diag' /tmp/runtime-agent-default.yaml
           grep -q 'path: /healthz' /tmp/runtime-agent-default.yaml
           grep -q 'path: /readyz' /tmp/runtime-agent-default.yaml
@@ -290,7 +292,7 @@ jobs:
 
   backend:
     name: Backend tests (unit + integration)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: pgvector/pgvector:pg16
@@ -391,7 +393,7 @@ jobs:
 
   runtime-agent:
     name: Runtime agent (Go)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
@@ -407,7 +409,7 @@ jobs:
 
   agent-bench-gate:
     name: Agent bench gate (regression)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
@@ -433,7 +435,7 @@ jobs:
 
   frontend:
     name: Frontend (Next.js)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
@@ -453,7 +455,7 @@ jobs:
 
   sdks:
     name: SDKs (fail-closed)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     # The SDKs decide whether unprotected LLM traffic ships (GAP-005). That
     # branch had no tests and no CI job until Phase 1 — the least-covered code
     # in the repo was also the most security-load-bearing. Both languages are
@@ -497,7 +499,7 @@ jobs:
 
   security:
     name: Security gates
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
