@@ -3,7 +3,7 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "platform-sdk"
+name = "ai-security-platform-sdk"
 version = "0.1.0"
 description = "Drop-in SDK wrappers for OpenAI and Anthropic clients — route LLM traffic through the AI Security Platform's runtime agent."
 requires-python = ">=3.10"

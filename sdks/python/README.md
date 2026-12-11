@@ -1,4 +1,14 @@
-# platform-sdk (Python)
+# ai-security-platform-sdk (Python)
+
+> **Install from this repository, not by name from PyPI.** The PyPI name `platform-sdk`
+> belongs to an unrelated project, so `pip install platform-sdk` installs someone else's
+> code. This SDK is not published to PyPI:
+>
+> ```bash
+> pip install "ai-security-platform-sdk @ git+https://github.com/Bobcatsfan33/AI-Security-Platform#subdirectory=sdks/python"
+> ```
+>
+> The import name is unchanged: `import platform_sdk`.
 
 Drop-in wrappers for the OpenAI and Anthropic clients that route LLM traffic
 through the AI Security Platform's runtime agent. One-line import change:
