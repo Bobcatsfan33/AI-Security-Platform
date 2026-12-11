@@ -1,4 +1,4 @@
-ARG GO_IMAGE=golang:1.26.7-alpine@sha256:28d89ee9cc0ff9fec75c82ca201e6bf7fdf9a679d4b7b24dfa04f2bb766bb468
+ARG GO_IMAGE=golang:1.26.12-alpine@sha256:d8fb4fff81351d1107e8cf6e1e542e556dcb78bb55e70631c65813e4a4e685dd
 FROM ${GO_IMAGE} AS builder
 WORKDIR /src
 COPY go.mod go.sum ./
